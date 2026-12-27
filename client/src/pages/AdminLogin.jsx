@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Loader2, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -7,12 +7,18 @@ import CompanyLogo from '../components/common/CompanyLogo.jsx';
 import SeoHead from '../components/common/SeoHead.jsx';
 
 export default function AdminLogin() {
-  const { isAuthenticated, login } = useAuth();
+  const { isAuthenticated, checked, login, checkSession } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!checked) {
+      checkSession();
+    }
+  }, [checked, checkSession]);
 
   if (isAuthenticated) {
     return <Navigate to="/admin" replace />;

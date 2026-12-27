@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import {
   FileText,
@@ -33,11 +33,17 @@ const NAV = [
 ];
 
 export default function AdminDashboard() {
-  const { isAuthenticated, loading, admin, logout } = useAuth();
+  const { isAuthenticated, loading, checked, admin, logout, checkSession } = useAuth();
   const [active, setActive] = useState('overview');
   const navigate = useNavigate();
 
-  if (loading) {
+  useEffect(() => {
+    if (!checked) {
+      checkSession();
+    }
+  }, [checked, checkSession]);
+
+  if (!checked || loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-midnight">
         <Loader2 className="h-8 w-8 animate-spin text-gold" />

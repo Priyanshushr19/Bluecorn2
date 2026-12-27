@@ -1,9 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import api from '../services/api.js';
 
 const AuthContext = createContext({
   admin: null,
-  loading: true,
+  loading: false,
+  checked: false,
   isAuthenticated: false,
   login: async () => {},
   logout: async () => {},
@@ -12,26 +13,26 @@ const AuthContext = createContext({
 
 export function AuthProvider({ children }) {
   const [admin, setAdmin] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [checked, setChecked] = useState(false);
 
   const checkSession = useCallback(async () => {
+    setLoading(true);
     try {
       const res = await api.get('/admin/auth/me');
       setAdmin(res.data?.data || null);
     } catch {
       setAdmin(null);
     } finally {
+      setChecked(true);
       setLoading(false);
     }
   }, []);
 
-  useEffect(() => {
-    checkSession();
-  }, [checkSession]);
-
   const login = useCallback(async (email, password) => {
     const res = await api.post('/admin/auth/login', { email, password });
     setAdmin(res.data?.data || null);
+    setChecked(true);
     return res.data;
   }, []);
 
@@ -40,6 +41,7 @@ export function AuthProvider({ children }) {
       await api.post('/admin/auth/logout');
     } finally {
       setAdmin(null);
+      setChecked(true);
     }
   }, []);
 
@@ -47,12 +49,13 @@ export function AuthProvider({ children }) {
     () => ({
       admin,
       loading,
+      checked,
       isAuthenticated: Boolean(admin),
       login,
       logout,
       checkSession,
     }),
-    [admin, loading, login, logout, checkSession]
+    [admin, loading, checked, login, logout, checkSession]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
