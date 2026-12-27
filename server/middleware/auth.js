@@ -19,20 +19,34 @@ export function signAdminToken(admin) {
   );
 }
 
-export function getCookieOptions() {
-  const isProd = process.env.NODE_ENV === 'production';
+export function getCookieOptions(req) {
+  const isHttps =
+    Boolean(req?.secure) ||
+    String(req?.headers?.['x-forwarded-proto'] || '').includes('https');
+  const isCrossSite = process.env.NODE_ENV === 'production' || isHttps;
   return {
     httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? 'none' : 'lax',
+    secure: isCrossSite,
+    sameSite: isCrossSite ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/',
   };
 }
 
+function extractToken(req) {
+  const cookieToken = req.cookies?.[ADMIN_COOKIE_NAME];
+  if (cookieToken) return cookieToken;
+
+  const authHeader = req.headers?.authorization || '';
+  if (authHeader.startsWith('Bearer ')) {
+    return authHeader.slice(7).trim();
+  }
+  return '';
+}
+
 export async function requireAdmin(req, res, next) {
   try {
-    const token = req.cookies?.[ADMIN_COOKIE_NAME];
+    const token = extractToken(req);
     if (!token) {
       return res.status(401).json({ success: false, message: 'Authentication required' });
     }

@@ -33,11 +33,12 @@ export async function loginAdmin(req, res, next) {
     await admin.save();
 
     const token = signAdminToken(admin);
-    res.cookie(ADMIN_COOKIE_NAME, token, getCookieOptions());
+    res.cookie(ADMIN_COOKIE_NAME, token, getCookieOptions(req));
 
     return res.json({
       success: true,
       message: 'Signed in successfully.',
+      token,
       data: admin.toSafeObject(),
     });
   } catch (err) {
@@ -47,7 +48,7 @@ export async function loginAdmin(req, res, next) {
 
 export async function logoutAdmin(req, res) {
   res.clearCookie(ADMIN_COOKIE_NAME, {
-    ...getCookieOptions(),
+    ...getCookieOptions(req),
     maxAge: 0,
   });
   return res.json({ success: true, message: 'Signed out successfully.' });
