@@ -20,7 +20,7 @@ export async function getPublicSettings(req, res, next) {
 
 export async function getPublicCategories(req, res, next) {
   try {
-    const categories = await Category.find({ published: true })
+    const categories = await Category.find({ published: { $ne: false } })
       .sort({ displayOrder: 1, name: 1 })
       .lean();
     res.json({ success: true, data: categories });
@@ -32,7 +32,7 @@ export async function getPublicCategories(req, res, next) {
 export async function getPublicProducts(req, res, next) {
   try {
     const { page, limit, skip } = parsePagination(req.query, { page: 1, limit: 12, maxLimit: 48 });
-    const filter = { published: true };
+    const filter = { published: { $ne: false } };
 
     if (req.query.featured === 'true') {
       filter.featured = true;
@@ -41,7 +41,7 @@ export async function getPublicProducts(req, res, next) {
     if (req.query.category) {
       const catSlugOrId = String(req.query.category).trim();
       const category = await Category.findOne({
-        published: true,
+        published: { $ne: false },
         $or: [
           { slug: catSlugOrId.toLowerCase() },
           ...(catSlugOrId.match(/^[0-9a-fA-F]{24}$/) ? [{ _id: catSlugOrId }] : []),
@@ -119,7 +119,7 @@ export async function getPublicProducts(req, res, next) {
 export async function getPublicProductBySlug(req, res, next) {
   try {
     const slug = sanitizeString(req.params.slug, 180).toLowerCase();
-    const product = await Product.findOne({ slug, published: true })
+    const product = await Product.findOne({ slug, published: { $ne: false } })
       .populate('category', 'name slug description')
       .lean();
 
@@ -128,7 +128,7 @@ export async function getPublicProductBySlug(req, res, next) {
     }
 
     const related = await Product.find({
-      published: true,
+      published: { $ne: false },
       category: product.category?._id || product.category,
       _id: { $ne: product._id },
     })
