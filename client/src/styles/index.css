@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #071a13;
+    color: #f6f0e3;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #071a13;
+    background-image: radial-gradient(
+      circle at 80% 0%,
+      rgba(36, 86, 59, 0.16),
+      transparent 45%
+    );
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Custom utility classes */
+.label-gold {
+  @apply text-[11px] font-medium uppercase tracking-[0.26em] text-gold;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(198, 161, 91, 0) 0%,
+    rgba(198, 161, 91, 0.55) 50%,
+    rgba(198, 161, 91, 0) 100%
+  );
+}
+
+.btn-gold {
+  @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gold px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-midnight transition-all duration-300 hover:bg-champagne hover:shadow-gold-glow focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne/80 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-outline-gold {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-full border border-gold/55 bg-transparent px-7 py-3 text-xs font-medium uppercase tracking-[0.18em] text-champagne transition-all duration-300 hover:border-champagne hover:bg-gold/10 hover:text-ivory focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.card-botanical {
+  @apply rounded-2xl border border-gold/20 bg-emerald-deep/70 backdrop-blur-sm transition-all duration-500 hover:border-gold/50 hover:shadow-gold-glow;
+}
+
+.input-botanical {
+  @apply w-full rounded-xl border border-gold/25 bg-midnight/80 px-4 py-3 text-sm text-ivory placeholder:text-ivory/35 transition-colors duration-200 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/40;
+}
+
+.glass-nav {
+  background: rgba(7, 26, 19, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(198, 161, 91, 0.16);
+}
+
+/* Pure CSS lightweight decorative keyframes */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes driftLeaf {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(20px, -28px, 0) rotate(10deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+    opacity: 0.25;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverseSlow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulseAura {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes pollenFloat {
+  0% {
+    transform: translate3d(0, 10px, 0) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 18px), -85px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.animate-drift-leaf {
+  animation: driftLeaf 12s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 46s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spinReverseSlow 64s linear infinite;
+}
+
+.animate-pulse-aura {
+  animation: pulseAura 7s ease-in-out infinite;
+}
+
+.animate-pollen {
+  animation: pollenFloat var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-drift-leaf,
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .animate-pulse-aura,
+  .animate-pollen {
+    animation: none !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071a13;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(198, 161, 91, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 161, 91, 0.6);
+}
