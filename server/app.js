@@ -22,6 +22,7 @@ export function createApp() {
   const defaultOrigins = [
     'http://localhost:5173',
     'https://bluecorn2-frontend.onrender.com',
+    'https://bluecorn2-frontend-loyr.onrender.com',
   ];
   const envOrigins = (process.env.CLIENT_URL || '')
     .split(',')
